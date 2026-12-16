@@ -51,12 +51,44 @@ const ETAPAS := [
 	{"titulo": "Fogo", "script": "res://scripts/mg_heat.gd"},
 	{"titulo": "Bolhas", "script": "res://scripts/mg_bubbles.gd"},
 ]
+const AZOTH_FRAMES := 8
+const AZOTH_FPS := 10.0
 
+var azoth_tex: AtlasTexture
+var azoth_tempo := 0.0
+var azoth_w := 0.0
+var azoth_h := 0.0
 var container: Control
 var current_potion: Dictionary = {}
 var scores: Array[float] = []
 var step := 0
+func _criar_azoth() -> void:
+	var sheet: Texture2D = load("res://sprites/azoth_andando.png")
+	azoth_w = sheet.get_width() / float(AZOTH_FRAMES)
+	azoth_h = float(sheet.get_height())
+	azoth_tempo = 0.0
 
+	azoth_tex = AtlasTexture.new()
+	azoth_tex.atlas = sheet
+	azoth_tex.region = Rect2(0, 0, azoth_w, azoth_h)
+
+	var spr := TextureRect.new()
+	spr.texture = azoth_tex
+	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	spr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	spr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	spr.custom_minimum_size = Vector2(azoth_w, azoth_h) * 0.8
+	container.add_child(spr)
+	spr.size = spr.custom_minimum_size
+	spr.position = Vector2(size.x * 0.2 - spr.size.x / 2.0, size.y * 0.5 - spr.size.y / 2.0)
+
+
+func _process(_delta: float) -> void:
+	if azoth_tex == null:
+		return
+	azoth_tempo += _delta
+	var quadro := int(azoth_tempo * AZOTH_FPS) % AZOTH_FRAMES
+	azoth_tex.region = Rect2(quadro * azoth_w, 0, azoth_w, azoth_h)
 
 func _ready() -> void:
 	var fonte: Font = load("res://fonts/Almendra-Bold.ttf")
@@ -101,6 +133,9 @@ func _caixa_central() -> VBoxContainer:
 
 
 func clear_screen() -> void:
+	azoth_tex = null
+	for c in container.get_children():
+		c.queue_free()
 	for c in container.get_children():
 		c.queue_free()
 
@@ -116,6 +151,7 @@ func show_menu() -> void:
 		b.custom_minimum_size = Vector2(380, 58)
 		b.pressed.connect(start_potion.bind(p))
 		box.add_child(b)
+		_criar_azoth()
 
 
 func start_potion(p: Dictionary) -> void:
