@@ -1,1 +1,15 @@
 # Azoth, o Alquimista
+O jogo é um simulador de alquimista com 3 opções disponíveis de poções: Poção Minora, Silvia e Dani, cada uma com diferentes ingredientes baseados em cada professor técnico.
+O processo de criação de cada poção é dividido em 4 etapas em forma de minigames:
+  1. Escolher os ingredientes certos
+  2. Moer os ingredientes
+  3. Aquecer a poção
+  4. Estourar as bolhas do caldeirão
+Cada um dos minigames é inspirado em alguma mecânica de jogos, como a mecânica de pesca de Stardew Valley e etapa de estourar as bolhas, inspirado em treinadores de mira como Aim Lab.
+O jogo também conta com uma trilha sonora original composta por Dani Soares e arte feita por Letícia Cunha.
+Componentes:
+  Ravi Rodrigues - Programação
+  Dani Soares - Programação e Trilha Sonora
+  Letícia Cunha - Arte
+  Ana Júlia - porra nenhuma e larp
+  Bab Cacho - porra nenhuma e larp
