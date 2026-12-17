@@ -1,7 +1,18 @@
 extends Control
+var musica: AudioStreamPlayer
+func _iniciar_musica() -> void:
+	var stream: AudioStream = load("res://sprites/Red_Moon_Nightclub.ogg")
+	var ogg := stream as AudioStreamOggVorbis
+	if ogg:
+		ogg.loop = true
 
+	musica = AudioStreamPlayer.new()
+	musica.stream = stream
+	musica.volume_db = -8.0
+	musica.finished.connect(musica.play)
+	add_child(musica)
+	musica.play()
 var btn_debug: Button
-
 const ESCALA_TEXTO := 1.3
 func _criar_botao_debug() -> void:
 	btn_debug = Button.new()
@@ -54,40 +65,65 @@ const ETAPAS := [
 const AZOTH_FRAMES := 8
 const AZOTH_FPS := 10.0
 
+const DUR_ANDANDO := [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+const DUR_POCAO := [0.2, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+
+var azoth_spr: TextureRect
 var azoth_tex: AtlasTexture
 var azoth_tempo := 0.0
 var azoth_w := 0.0
 var azoth_h := 0.0
+var azoth_durs: Array = []
+var azoth_loop := true
+
 var container: Control
 var current_potion: Dictionary = {}
 var scores: Array[float] = []
 var step := 0
-func _criar_azoth() -> void:
-	var sheet: Texture2D = load("res://sprites/azoth_andando.png")
-	azoth_w = sheet.get_width() / float(AZOTH_FRAMES)
+func _criar_azoth(arquivo: String, quadros: int, duracoes: Array, escala: float, loop: bool = true) -> void:
+	if azoth_spr != null and is_instance_valid(azoth_spr):
+		azoth_spr.get_parent().remove_child(azoth_spr)
+		azoth_spr.queue_free()
+
+	var sheet: Texture2D = load(arquivo)
+	azoth_w = sheet.get_width() / float(quadros)
 	azoth_h = float(sheet.get_height())
+	azoth_durs = duracoes
+	azoth_loop = loop
 	azoth_tempo = 0.0
 
 	azoth_tex = AtlasTexture.new()
 	azoth_tex.atlas = sheet
 	azoth_tex.region = Rect2(0, 0, azoth_w, azoth_h)
 
-	var spr := TextureRect.new()
-	spr.texture = azoth_tex
-	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	spr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	spr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	spr.custom_minimum_size = Vector2(azoth_w, azoth_h) * 0.8
-	container.add_child(spr)
-	spr.size = spr.custom_minimum_size
-	spr.position = Vector2(size.x * 0.2 - spr.size.x / 2.0, size.y * 0.5 - spr.size.y / 2.0)
+	azoth_spr = TextureRect.new()
+	azoth_spr.texture = azoth_tex
+	azoth_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	azoth_spr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	azoth_spr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	azoth_spr.custom_minimum_size = Vector2(azoth_w, azoth_h) * escala
+	container.add_child(azoth_spr)
+	azoth_spr.size = azoth_spr.custom_minimum_size
+	azoth_spr.position = Vector2(size.x * 0.2 - 96.0, size.y * 0.5 - 144.0)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if azoth_tex == null:
 		return
-	azoth_tempo += _delta
-	var quadro := int(azoth_tempo * AZOTH_FPS) % AZOTH_FRAMES
+	azoth_tempo += delta
+	var total := 0.0
+	for d in azoth_durs:
+		total += d
+	var t := azoth_tempo
+	if azoth_loop:
+		t = fmod(t, total)
+	var quadro := azoth_durs.size() - 1
+	var acum := 0.0
+	for i in azoth_durs.size():
+		acum += azoth_durs[i]
+		if t < acum:
+			quadro = i
+			break
 	azoth_tex.region = Rect2(quadro * azoth_w, 0, azoth_w, azoth_h)
 
 func _ready() -> void:
@@ -108,9 +144,8 @@ func _ready() -> void:
 	container = Control.new()
 	add_child(container)
 	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	show_menu()
-	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_criar_botao_debug()
+	_iniciar_musica()
 	show_menu()
 
 
@@ -134,11 +169,9 @@ func _caixa_central() -> VBoxContainer:
 
 func clear_screen() -> void:
 	azoth_tex = null
+	azoth_spr = null
 	for c in container.get_children():
 		c.queue_free()
-	for c in container.get_children():
-		c.queue_free()
-
 
 func show_menu() -> void:
 	clear_screen()
@@ -151,7 +184,7 @@ func show_menu() -> void:
 		b.custom_minimum_size = Vector2(380, 58)
 		b.pressed.connect(start_potion.bind(p))
 		box.add_child(b)
-		_criar_azoth()
+	_criar_azoth("res://sprites/azoth_andando.png", 8, DUR_ANDANDO, 0.75)
 
 
 func start_potion(p: Dictionary) -> void:
@@ -195,6 +228,7 @@ func show_result() -> void:
 	for s in scores:
 		soma += s
 	var q := soma / scores.size()
+	_criar_azoth("res://sprites/azoth_pocao.png", 7, DUR_POCAO, 1.0)
 
 	var rank := "Poção falha..."
 	if q >= 0.85:

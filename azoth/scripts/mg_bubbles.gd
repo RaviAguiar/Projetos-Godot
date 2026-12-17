@@ -3,7 +3,7 @@ extends Minigame
 const DURACAO := 20.0
 const VIDA := 2.4
 const RAIO_MAX := 46.0
-
+var tex_bolha: Texture2D = load("res://sprites/bolha.png")
 var tempo := 0.0
 var prox_spawn := 0.5
 var bolhas: Array = []
@@ -63,10 +63,11 @@ func _draw() -> void:
 	for b in bolhas:
 		var idade: float = b["idade"]
 		var r := RAIO_MAX * minf(idade / 0.2, 1.0)
-		draw_circle(b["pos"], r, Color(cor.r, cor.g, cor.b, 0.35))
-		draw_arc(b["pos"], r, 0.0, TAU, 32, Color(1, 1, 1, 0.8), 2.0)
+		var p: Vector2 = b["pos"]
+		if r > 1.0 and tex_bolha != null:
+			draw_texture_rect(tex_bolha, Rect2(p - Vector2(r, r), Vector2(r, r) * 2.0), false)
 		var restante := 1.0 - idade / VIDA
-		draw_arc(b["pos"], r + 6.0, -PI / 2.0, -PI / 2.0 + TAU * restante, 32, Color(1, 0.85, 0.3), 3.0)
+		draw_arc(p, r + 6.0, -PI / 2.0, -PI / 2.0 + TAU * restante, 32, Color(1, 0.85, 0.3), 3.0)
 
 	var f := ThemeDB.fallback_font
 	var hud := "Estoure as bolhas!   Acertos: %d   Tempo: %d" % [acertos, int(ceilf(DURACAO - tempo))]

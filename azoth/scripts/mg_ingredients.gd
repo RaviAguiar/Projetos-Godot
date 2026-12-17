@@ -42,7 +42,11 @@ func _carregar_texturas() -> void:
 			img.resize(maxi(1, int(img.get_width() * k)), maxi(1, int(img.get_height() * k)), Image.INTERPOLATE_LANCZOS)
 		texturas[nome] = ImageTexture.create_from_image(img)
 static var texturas := {}
-const RAIO_CALDEIRAO := 110.0
+const RAIO_CALDEIRAO := 140.0
+const CALDEIRAO_REGIAO := Rect2(200, 199, 577, 654)
+const CALDEIRAO_ESCALA := 0.44
+
+var tex_caldeirao: Texture2D = load("res://sprites/caldeirao.png")
 
 const TODOS := [
 	"Gemini", "Óculos", "Python",
@@ -78,7 +82,7 @@ var flash_erro := 0.0
 
 
 func _centro() -> Vector2:
-	return Vector2(size.x * 0.5, size.y * 0.76)
+	return Vector2(size.x * 0.5, size.y * 0.74)
 
 
 func _montar() -> void:
@@ -211,18 +215,24 @@ func _draw() -> void:
 
 	# caldeirão
 	var sobre := idx_arrasto >= 0 and get_local_mouse_position().distance_to(c) <= RAIO_CALDEIRAO
-	var liquido := Color(0.22, 0.28, 0.24).lerp(potion["cor"], certos / 3.0)
-	draw_circle(c, RAIO_CALDEIRAO, Color(0.13, 0.13, 0.17))
-	draw_circle(c, RAIO_CALDEIRAO - 18.0, liquido)
-	for i in 6:
-		var bp := c + Vector2(cos(i * 1.7) * 55.0, sin(i * 2.3) * 30.0)
-		draw_circle(bp, 5.0 + 4.0 * absf(sin(anim * 2.0 + i)), liquido.lightened(0.3))
-	var cor_borda := Color(0.75, 0.75, 0.8)
+	if sobre:
+		draw_circle(c, RAIO_CALDEIRAO + 14.0, Color(1.0, 0.9, 0.4, 0.18))
+	var tint := Color.WHITE
 	if flash_erro > 0.0:
-		cor_borda = Color(1.0, 0.3, 0.3)
-	elif sobre:
-		cor_borda = Color(1.0, 0.9, 0.4)
-	draw_arc(c, RAIO_CALDEIRAO, 0.0, TAU, 48, cor_borda, 6.0)
+		tint = Color(1.0, 0.45, 0.45)
+	var tam := CALDEIRAO_REGIAO.size * CALDEIRAO_ESCALA
+	if tex_caldeirao != null:
+		draw_texture_rect_region(tex_caldeirao, Rect2(c - tam / 2.0, tam), CALDEIRAO_REGIAO, tint)
+	else:
+		draw_circle(c, RAIO_CALDEIRAO * 0.8, Color(0.13, 0.13, 0.17))
+
+	# marcadores de progresso
+	for i in 3:
+		var pc := Vector2(c.x + (i - 1) * 28.0, c.y + tam.y / 2.0 + 16.0)
+		draw_circle(pc, 9.0, Color(0.2, 0.18, 0.28))
+		if i < certos:
+			draw_circle(pc, 9.0, potion["cor"])
+		draw_arc(pc, 9.0, 0.0, TAU, 20, Color(1, 1, 1, 0.6), 2.0)
 
 	# itens (o que está sendo arrastado fica por cima)
 	for i in itens.size():
