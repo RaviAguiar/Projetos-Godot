@@ -16,4 +16,4 @@ Componentes:<br>
   Ana Júlia - Concept art<br>
   Bab Cacho - Game designer
 
-[![Assistir à demonstração]([https://youtube.com](https://youtu.be/das8aOakgjY?si=PrWnu8Q-TotgylrR))
+![Assistir à demonstração]([https://youtube.com](https://youtu.be/das8aOakgjY?si=PrWnu8Q-TotgylrR))
