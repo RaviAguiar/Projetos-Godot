@@ -16,4 +16,4 @@ Componentes:<br>
   Ana Júlia - Concept art<br>
   Bab - Game designer
   
-[![Assistir à demonstração](thumbnail.png)]([https://youtu.be](https://youtu.be/das8aOakgjY?si=PrWnu8Q-TotgylrR))
+[![Assistir à demonstração](thumbnail.png)](https://youtu.be/das8aOakgjY?si=PrWnu8Q-TotgylrR)
