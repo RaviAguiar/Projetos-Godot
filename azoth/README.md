@@ -10,9 +10,9 @@ Cada um dos minigames é inspirado em alguma mecânica de jogos, como a mecânic
 
 O jogo também conta com uma trilha sonora original composta por Dani Soares e arte feita por Letícia Cunha.
 
-Componentes:
-  Ravi Rodrigues - Programação
-  Dani Soares - Programação e Trilha Sonora
-  Letícia Cunha - Arte
-  Ana Júlia - porra nenhuma e larp
-  Bab Cacho - porra nenhuma e larp
+Componentes:<br>
+  Ravi Rodrigues - Programação<br>
+  Dani Soares - Programação e Trilha Sonora<br>
+  Letícia Cunha - Arte<br>
+  Ana Júlia - porra nenhuma e larp<br>
+  Bab Cacho - porra nenhuma e larp<br>
