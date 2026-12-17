@@ -14,6 +14,6 @@ Componentes:<br>
   Dani Soares - Programação e Trilha Sonora<br>
   Letícia Cunha - Arte<br>
   Ana Júlia - Concept art<br>
-  Bab Cacho - Game designer
-
-![Assistir à demonstração]([https://youtube.com](https://youtu.be/das8aOakgjY?si=PrWnu8Q-TotgylrR))
+  Bab - Game designer
+  
+[![Assistir à demonstração](thumbnail.png)]([https://youtu.be](https://youtu.be/das8aOakgjY?si=PrWnu8Q-TotgylrR))
