@@ -15,5 +15,6 @@ Componentes:<br>
   Letícia Cunha - Arte<br>
   Ana Júlia - Concept art<br>
   Bab - Game designer
-  
-[![Assistir à demonstração](thumbnail.png)](https://youtu.be/das8aOakgjY?si=PrWnu8Q-TotgylrR)
+
+Clique na imagme abaixo para ver a demonstração do jogo!
+<p><a href="https://youtu.be/das8aOakgjY?si=PrWnu8Q-TotgylrR"><img src="thumbnail.png" alt="Azoth, o Alquimista" width="500" /></a></p>
