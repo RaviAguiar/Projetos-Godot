@@ -5,8 +5,10 @@ O processo de criação de cada poção é dividido em 4 etapas em forma de mini
   2. Moer os ingredientes
   3. Aquecer a poção
   4. Estourar as bolhas do caldeirão
+
 Cada um dos minigames é inspirado em alguma mecânica de jogos, como a mecânica de pesca de Stardew Valley e etapa de estourar as bolhas, inspirado em treinadores de mira como Aim Lab.
 O jogo também conta com uma trilha sonora original composta por Dani Soares e arte feita por Letícia Cunha.
+
 Componentes:
   Ravi Rodrigues - Programação
   Dani Soares - Programação e Trilha Sonora
